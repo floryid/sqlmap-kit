@@ -307,6 +307,28 @@ run_with_spinner() {
   printf '\r  %s%*s\r' "$D" 32 ""
   return $rc
 }
+# FOUND ANIMATION - celebrate an injection hit
+INJECTION_MARKERS='is vulnerable|injectable|Parameter: |Type: |back-end DBMS:'
+
+found_animation() {
+  [[ -t 1 ]] || return 0
+  (( ANIM_NO )) && { printf '  %s[!] Injection found%s\n' "$R" "$N"; return 0; }
+  local msg='!! INJECTION FOUND - TARGET VULNERABLE !!'
+  local inner=$(( ${#msg} + 4 ))
+  local bar='' one i
+  printf -v one '\u2550'
+  for (( i=0; i<inner; i++ )); do bar+="$one"; done
+  cursor_hide
+  for i in 0 1 2 3; do
+    printf '  %s\u2554%s\u2557%s\n' "$R" "$bar" "$N"
+    printf '  %s\u2551%s  %s%s%s  %s\u2551%s\n' "$R" "$N" "$BR" "$msg" "$N" "$R" "$N"
+    printf '  %s\u255a%s\u255d%s\n' "$R" "$bar" "$N"
+    sleep 0.18
+    (( i < 3 )) && printf '\033[3A'
+  done
+  printf '\033[3B'
+  cursor_show
+}
 run_sqlmap() {
   build_sqlmap_args
   local -a full=(sqlmap "${SQLMAP_ARGS[@]}" "$@")
@@ -316,6 +338,9 @@ run_sqlmap() {
   printf '%s└──────────────────────────────────────────────────────────────────%s\n' "$C" "$N"
   log CMD "${full[*]}"
   run_with_spinner "${full[@]}" || { local rc=$?; printf '%s sqlmap exit=%d\n' "$WARN" "$rc"; log WARN "exit=$rc"; }
+  if [[ -n "$OUTPUT_DIR" ]] && grep -rqE "$INJECTION_MARKERS" "$OUTPUT_DIR" 2>/dev/null; then
+    found_animation; log INFO "INJECTION FOUND"
+  fi
 }
 
 # ─────────────────────────────────────────────────────────────────────────────
