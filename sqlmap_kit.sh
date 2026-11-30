@@ -883,6 +883,42 @@ EOF
 # ─────────────────────────────────────────────────────────────────────────────
 #  ENTRY POINT
 # ─────────────────────────────────────────────────────────────────────────────
+# BOOT ANIMATION
+boot_animation() {
+  [[ -t 1 ]] || return 0
+  local tag="Menginisialisasi SQLMAP_KIT v${VERSION}"
+  local i n fill
+  local spin=( "." ".." "..." "...." "..." ".." "." )
+  cursor_hide
+  trap 'cursor_show; exit 130' INT TERM
+  n=${#tag}
+  for (( i=0; i<n; i++ )); do
+    printf '\r  %s%s%s  %s%s%s' "$C" "${tag:0:i}" "$N" "$D" "${spin[i % 7]}" "$N"
+    anim_delay 0.012
+  done
+  printf '\r  %s%s%s  %sok%s\n' "$C" "$tag" "$N" "$G" "$N"
+  local -a eyes=( "o o" "o o" "o o" "- -" "o o" "o o" )
+  local -a mouth=( "---" " - " "---" " _ " "---" " _ " )
+  for i in 0 1 2 3 4 5; do
+    printf '\r  %s\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510%s\n' "$M" "$N"
+    printf '\r  %s\u2502 %s \u2502%s\n' "$M" "${eyes[i]}" "$N"
+    printf '\r  %s\u2502  %s  \u2502%s\n' "$M" "${mouth[i]}" "$N"
+    printf '\r  %s\u2514\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2518%s\n' "$M" "$N"
+    printf '\r      \u2502\n'
+    anim_delay 0.12
+    printf '\033[5A'
+  done
+  printf '\033[5B'
+  fill=""
+  for (( i=0; i<=20; i++ )); do
+    fill+="#"
+    printf '\r  %s[%s%-20s%s]%s %3d%%' "$D" "$G" "$fill" "$D" "$N" $(( i * 5 ))
+    anim_delay 0.02
+  done
+  printf '\r  %s[%s%-20s%s]%s 100%%  %sdone%s\n' "$D" "$G" "$fill" "$D" "$N" "$G" "$N"
+  cursor_show
+  trap - INT TERM
+}
 main() {
   case "${1:-}" in
     --check) banner "DEPENDENCY CHECK"; check_deps && echo -e "\n  ${OK} Siap!"; exit $? ;;
@@ -899,9 +935,7 @@ EOF
 
   rotate_log
   clear
-  type_effect "  [*] Menginisialisasi SQLMAP_KIT v$VERSION..." 0.01
-  type_effect "  [*] Memuat antarmuka..." 0.01
-  sleep 0.3
+  boot_animation
 
   check_deps || { echo -e "\n  ${ERR} Install dependensi dulu."; exit 1; }
 
