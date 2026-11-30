@@ -874,7 +874,7 @@ EOF
       6) menu_reports ;;
       7) menu_utils ;;
       "!"|q|Q|quit|exit)
-        echo -e "\n  ${OK} Sampai jumpa!"; log INFO "exit"; exit 0 ;;
+        shutdown_animation; log INFO "exit"; exit 0 ;;
       *) echo -e "  ${ERR} Pilihan tidak valid." ; sleep 1 ;;
     esac
   done
@@ -906,6 +906,7 @@ boot_animation() {
     printf '\r  %s\u2514\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2518%s\n' "$M" "$N"
     printf '\r      \u2502\n'
     anim_delay 0.12
+    (( i == 3 )) && anim_delay 0.25
     printf '\033[5A'
   done
   printf '\033[5B'
@@ -916,6 +917,27 @@ boot_animation() {
     anim_delay 0.02
   done
   printf '\r  %s[%s%-20s%s]%s 100%%  %sdone%s\n' "$D" "$G" "$fill" "$D" "$N" "$G" "$N"
+  cursor_show
+  trap - INT TERM
+}
+# SHUTDOWN ANIMATION
+shutdown_animation() {
+  [[ -t 1 ]] || return 0
+  local i fill
+  cursor_hide
+  trap 'cursor_show; exit 0' INT TERM
+  printf '\r  %s\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510%s\n' "$M" "$N"
+  printf '\r  %s\u2502 - - \u2502%s\n' "$M" "$N"
+  printf '\r  %s\u2502  _  \u2502%s\n' "$M" "$N"
+  printf '\r  %s\u2514\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2518%s\n' "$M" "$N"
+  printf '\r      \u2502\n'
+  anim_delay 0.25
+  fill="####################"
+  for (( i=20; i>=0; i-- )); do
+    printf '\r  %s[%s%-20s%s]%s %3d%%' "$D" "$G" "${fill:0:i}" "$D" "$N" $(( i * 5 ))
+    anim_delay 0.02
+  done
+  printf '\r  %s[%s%-20s%s]%s   0%%  %sbye%s\n' "$D" "$G" "" "$D" "$N" "$C" "$N"
   cursor_show
   trap - INT TERM
 }
