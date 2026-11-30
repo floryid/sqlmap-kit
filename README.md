@@ -263,8 +263,8 @@ pip3 install wafw00f
 pkg update && pkg upgrade -y
 pkg install -y python curl jq nmap git
 pip install sqlmap wafw00f
-git clone https://github.com/Pixel-Detective/sqlmap_kit.git
-cd sqlmap_kit && chmod +x sqlmap_kit.sh && ./sqlmap_kit.sh
+git clone https://github.com/floryid/sqlmap-kit.git
+cd sqlmap-kit && chmod +x sqlmap_kit.sh && ./sqlmap_kit.sh
 ```
 </details>
 
@@ -276,8 +276,8 @@ FROM kalilinux/kali-rolling
 RUN apt update && apt install -y sqlmap python3 curl jq nmap git \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /opt
-RUN git clone https://github.com/Pixel-Detective/sqlmap_kit.git
-WORKDIR /opt/sqlmap_kit
+RUN git clone https://github.com/floryid/sqlmap-kit.git
+WORKDIR /opt/sqlmap-kit
 RUN chmod +x sqlmap_kit.sh
 ENTRYPOINT ["./sqlmap_kit.sh"]
 ```
@@ -590,7 +590,7 @@ SOFTWARE.
 
 **Pixel_Detective**
 
-[![GitHub](https://img.shields.io/badge/GitHub-%40Pixel--Detective-181717?style=for-the-badge&logo=github)](https://github.com/Pixel-Detective)
+[![GitHub](https://img.shields.io/badge/GitHub-%40floryid-181717?style=for-the-badge&logo=github)](https://github.com/floryid)
 [![Email](https://img.shields.io/badge/Email-pixel%40example.com-D14836?style=for-the-badge&logo=gmail)](mailto:pixel@example.com)
 
 > _"Security through education, not exploitation."_
@@ -621,8 +621,8 @@ bertema hacker, 40+ flag, 7 modul, dan manajemen sesi yang aman.
 ### ⚡ Quick Start
 
 ```bash
-git clone https://github.com/Pixel-Detective/sqlmap_kit.git
-cd sqlmap_kit && chmod +x sqlmap_kit.sh
+git clone https://github.com/floryid/sqlmap-kit.git
+cd sqlmap-kit && chmod +x sqlmap_kit.sh
 ./sqlmap_kit.sh --check
 ./sqlmap_kit.sh
 ```
