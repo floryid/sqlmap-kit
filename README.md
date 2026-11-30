@@ -16,13 +16,13 @@
 7 modules, and production-grade session management.**
 
 [![Shell](https://img.shields.io/badge/shell-bash-4.4%2B-4EAA25?style=for-the-badge&logo=gnu-bash&logoColor=white)](https://www.gnu.org/software/bash/)
-[![Version](https://img.shields.io/badge/version-2.1-blue?style=for-the-badge)](https://github.com/Pixel-Detective/sqlmap_kit/releases)
+[![Version](https://img.shields.io/badge/version-2.1-blue?style=for-the-badge)](https://github.com/floryid/sqlmap-kit/releases)
 [![License](https://img.shields.io/badge/license-MIT-yellow?style=for-the-badge)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Termux-orange?style=for-the-badge)](https://github.com/Pixel-Detective/sqlmap_kit)
+[![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Termux-orange?style=for-the-badge)](https://github.com/floryid/sqlmap-kit)
 
-[![Stars](https://img.shields.io/github/stars/Pixel-Detective/sqlmap_kit?style=social)](https://github.com/Pixel-Detective/sqlmap_kit/stargazers)
-[![Forks](https://img.shields.io/github/forks/Pixel-Detective/sqlmap_kit?style=social)](https://github.com/Pixel-Detective/sqlmap_kit/network/members)
-[![Issues](https://img.shields.io/github/issues/Pixel-Detective/sqlmap_kit?style=social)](https://github.com/Pixel-Detective/sqlmap_kit/issues)
+[![Stars](https://img.shields.io/github/stars/floryid/sqlmap-kit?style=social)](https://github.com/floryid/sqlmap-kit/stargazers)
+[![Forks](https://img.shields.io/github/forks/floryid/sqlmap-kit?style=social)](https://github.com/floryid/sqlmap-kit/network/members)
+[![Issues](https://img.shields.io/github/issues/floryid/sqlmap-kit?style=social)](https://github.com/floryid/sqlmap-kit/issues)
 
 </div>
 
@@ -222,8 +222,8 @@
 ### 1️⃣ Via `git clone` (recommended)
 
 ```bash
-git clone https://github.com/Pixel-Detective/sqlmap_kit.git
-cd sqlmap_kit
+git clone https://github.com/floryid/sqlmap-kit.git
+cd sqlmap-kit
 chmod +x sqlmap_kit.sh
 ./sqlmap_kit.sh --check
 ```
@@ -231,7 +231,7 @@ chmod +x sqlmap_kit.sh
 ### 2️⃣ Via `curl` (one-liner)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Pixel-Detective/sqlmap_kit/main/sqlmap_kit.sh \
+curl -fsSL https://raw.githubusercontent.com/floryid/sqlmap-kit/main/sqlmap_kit.sh \
      -o sqlmap_kit.sh && chmod +x sqlmap_kit.sh
 ```
 
