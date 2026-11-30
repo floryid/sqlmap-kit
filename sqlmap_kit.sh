@@ -19,7 +19,8 @@
 # =============================================================================
 
 set -uo pipefail
-trap 'echo -e "\n\033[1;31m[x] Interrupted (Ctrl+C)\033[0m"; exit 130' INT
+trap 'cursor_show 2>/dev/null; echo -e "\n\033[1;31m[x] Interrupted (Ctrl+C)\033[0m"; exit 130' INT
+trap 'cursor_show 2>/dev/null' EXIT
 
 # ─────────────────────────────────────────────────────────────────────────────
 #  CONFIG & STATE
@@ -61,6 +62,23 @@ else
   R="";G="";Y="";B="";M="";C="";W="";D="";N="";BR="";BG=""
 fi
 readonly OK="${G}[+]${N}" WARN="${Y}[!]${N}" ERR="${R}[x]${N}" INFO="${C}[*]${N}"
+
+# Animation control: SQLMAP_KIT_NO_ANIM=1 disables animations entirely,
+# SQLMAP_KIT_FAST=1 speeds them up 3x. Both honoured by the boot sequence.
+readonly ANIM_NO="${SQLMAP_KIT_NO_ANIM:-0}"
+readonly ANIM_FAST="${SQLMAP_KIT_FAST:-0}"
+anim_delay() {
+  # usage: anim_delay BASE_SECONDS
+  local base="$1"
+  (( ANIM_NO )) && return 0
+  if (( ANIM_FAST )); then
+    sleep "$(awk -v b="$base" 'BEGIN{printf "%.4f", b/3}')"
+  else
+    sleep "$base"
+  fi
+}
+cursor_hide() { [[ -t 1 ]] && printf '\033[?25l'; }
+cursor_show() { [[ -t 1 ]] && printf '\033[?25h'; }
 
 readonly BANNER=$'\033[1;36m
   ███████╗ ██████╗ ██╗     ███╗   ███╗ █████╗ ██████╗
