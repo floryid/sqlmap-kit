@@ -277,6 +277,36 @@ build_sqlmap_args() {
 }
 
 # Run sqlmap with pre-built args. Extra args appended to the array are fine.
+# SPINNER WRAPPER - background spinner, foreground command
+# Skips the spinner for interactive sqlmap modes so stdin/prompt stay clean.
+run_with_spinner() {
+  [[ -t 1 ]] || { "$@"; return $?; }
+  (( ANIM_NO )) && { "$@"; return $?; }
+  local a
+  for a in "$@"; do
+    case "$a" in
+      --sql-shell|--os-shell|--os-pwn|--wizard|--update) "$@"; return $? ;;
+    esac
+  done
+  local sp=( "." ".." "..." "...." "..." ".." "." )
+  local pid rc=0
+  (
+    trap - INT TERM
+    local i=0
+    while :; do
+      printf '\r  %s%s%s %srunning...%s ' "$D" "${sp[i % 7]}" "$N" "$D" "$N"
+      anim_delay 0.15
+      i=$(( i + 1 ))
+    done
+  ) &
+  pid=$!
+  "$@"
+  rc=$?
+  kill "$pid" 2>/dev/null
+  wait "$pid" 2>/dev/null
+  printf '\r  %s%*s\r' "$D" 32 ""
+  return $rc
+}
 run_sqlmap() {
   build_sqlmap_args
   local -a full=(sqlmap "${SQLMAP_ARGS[@]}" "$@")
@@ -285,7 +315,7 @@ run_sqlmap() {
   printf '%s│%s %s\n' "$C" "$N" "${Y}${full[*]}${N}"
   printf '%s└──────────────────────────────────────────────────────────────────%s\n' "$C" "$N"
   log CMD "${full[*]}"
-  "${full[@]}" || { local rc=$?; printf '%s sqlmap exit=%d\n' "$WARN" "$rc"; log WARN "exit=$rc"; }
+  run_with_spinner "${full[@]}" || { local rc=$?; printf '%s sqlmap exit=%d\n' "$WARN" "$rc"; log WARN "exit=$rc"; }
 }
 
 # ─────────────────────────────────────────────────────────────────────────────
